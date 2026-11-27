@@ -18,6 +18,14 @@ export class LoginPage extends BasePage {
     await this.passwordInput().fill(password);
   }
 
+  async fillUsername(username: string): Promise<void> {
+    await this.usernameInput().fill(username);
+  }
+
+  async submitWithEnter(): Promise<void> {
+    await this.passwordInput().press('Enter');
+  }
+
   async login(username: string, password: string): Promise<void> {
     await this.usernameInput().fill(username);
     await this.passwordInput().fill(password);
