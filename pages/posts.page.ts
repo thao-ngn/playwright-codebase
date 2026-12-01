@@ -10,10 +10,13 @@ export class PostsPage extends BasePage {
   private searchSubmitButton = () => this.page.getByRole('button', { name: 'Search Posts' });
   private noPostsFoundMessage = () => this.page.getByText('No posts found.', { exact: true });
   private postRow = (title: string) => this.page.getByRole('row', { name: title });
+  private editLink = (title: string) => this.postRow(title).getByRole('link', { name: title, exact: true });
   private trashLink = (title: string) => this.postRow(title).getByRole('link', { name: 'Trash' });
+  private restoreLink = (title: string) => this.postRow(title).getByRole('link', { name: 'Restore' });
   private rowCheckbox = (title: string) => this.postRow(title).getByRole('checkbox');
   private bulkActionSelect = () => this.page.getByLabel('Select bulk action');
   private applyButton = () => this.page.getByRole('button', { name: 'Apply', exact: true });
+  private updateButton = () => this.page.getByRole('button', { name: 'Update', exact: true });
 
   async goto(): Promise<void> {
     await super.goto('/wp-admin/edit.php');
@@ -41,6 +44,27 @@ export class PostsPage extends BasePage {
     return this.noPostsFoundMessage();
   }
 
+  postTitleLocator(title: string) {
+    return this.postRow(title).getByRole('link', { name: title, exact: true }).first();
+  }
+
+  async editPost(title: string, newTitle: string, content: string): Promise<void> {
+    await this.editLink(title).click();
+    await this.titleInput().fill(newTitle);
+
+    await this.contentEditor().click();
+    await this.page.keyboard.press('ControlOrMeta+A');
+    await this.page.keyboard.type(content);
+
+    await this.updateButton().click();
+    await expect(this.page.getByText('Post updated.')).toBeVisible();
+  }
+
+  async isPostVisible(title: string): Promise<boolean> {
+    await this.searchPost(title);
+    return this.postRow(title).isVisible();
+  }
+
   async deletePost(title: string): Promise<void> {
     await this.postRow(title).hover();
     await this.trashLink(title).click();
@@ -53,5 +77,11 @@ export class PostsPage extends BasePage {
     }
     await this.bulkActionSelect().selectOption('Move to Trash');
     await this.applyButton().click();
+  }
+
+  async restorePost(title: string): Promise<void> {
+    await super.goto('/wp-admin/edit.php?post_status=trash');
+    await this.restoreLink(title).click();
+    await expect(this.page.getByText('1 post restored from the Trash.')).toBeVisible();
   }
 }

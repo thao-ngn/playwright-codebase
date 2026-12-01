@@ -13,10 +13,48 @@ test.describe('Posts', () => {
 
     await postsPage.goto();
     await postsPage.searchPost(title);
-    await expect(authenticatedPage.getByText(title)).toBeVisible();
+    await expect(postsPage.postTitleLocator(title)).toBeVisible();
 
     await postsPage.deletePost(title);
-    await expect(authenticatedPage.getByText(title)).not.toBeVisible();
+    await expect(postsPage.postTitleLocator(title)).not.toBeVisible();
+  });
+
+  test('edits a post title and content', async ({ authenticatedPage }) => {
+    const postsPage = new PostsPage(authenticatedPage);
+    const title = randomPostTitle();
+    const updatedTitle = `${title} Updated`;
+
+    await postsPage.goto();
+    await postsPage.createPost(title, 'Original test content.');
+
+    await postsPage.goto();
+    await postsPage.searchPost(title);
+    await postsPage.editPost(title, updatedTitle, 'Updated test content.');
+
+    await postsPage.goto();
+    await postsPage.searchPost(updatedTitle);
+    await expect(postsPage.postTitleLocator(updatedTitle)).toBeVisible();
+
+    await postsPage.deletePost(updatedTitle);
+  });
+
+  test('moves a post to Trash and restores it', async ({ authenticatedPage }) => {
+    const postsPage = new PostsPage(authenticatedPage);
+    const title = randomPostTitle();
+
+    await postsPage.goto();
+    await postsPage.createPost(title, 'Restore test content.');
+
+    await postsPage.goto();
+    await postsPage.searchPost(title);
+    await postsPage.deletePost(title);
+    await postsPage.restorePost(title);
+
+    await postsPage.goto();
+    await postsPage.searchPost(title);
+    await expect(postsPage.postTitleLocator(title)).toBeVisible();
+
+    await postsPage.deletePost(title);
   });
 
   test('bulk deletes multiple posts', async ({ authenticatedPage }) => {
@@ -32,7 +70,7 @@ test.describe('Posts', () => {
     await postsPage.bulkDelete(titles);
 
     for (const title of titles) {
-      await expect(authenticatedPage.getByText(title)).not.toBeVisible();
+      await expect(postsPage.postTitleLocator(title)).not.toBeVisible();
     }
   });
 });
