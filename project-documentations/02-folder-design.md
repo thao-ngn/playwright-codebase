@@ -6,6 +6,8 @@ playwright-codebase/
 │   ├── skills/
 │   │   ├── create-testscript/
 │   │   │   └── SKILL.md
+│   │   ├── project-guide/
+│   │   │   └── SKILL.md
 │   │   └── test-report/
 │   │       └── SKILL.md
 │   └── workflows/
@@ -58,6 +60,7 @@ playwright-codebase/
 │   └── wait-helper.ts             # Shared wait helpers
 ├── .env                           # Local environment values; do not commit
 ├── .gitignore
+├── AGENTS.md                      # AI agent guidance
 ├── package.json
 ├── package-lock.json
 ├── playwright.config.ts

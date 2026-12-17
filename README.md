@@ -28,8 +28,11 @@ playwright-codebase/
 ├── utils/                    # Helper functions
 ├── test-data/                # Static test data
 ├── environment/              # Environment configuration and sample variables
-├── .github/workflows/        # CI pipeline (GitHub Actions)
+├── .github/
+│   ├── skills/               # Repo-scoped agent skills (SKILL.md per skill)
+│   └── workflows/            # CI pipeline (GitHub Actions)
 ├── .env                      # Environment variables (DO NOT commit)
+├── AGENTS.md                 # Guidance for AI coding agents
 ├── playwright.config.ts
 └── package.json
 ```
@@ -83,3 +86,8 @@ The pipeline runs automatically through GitHub Actions and is configured in [`.g
 ## Coding Conventions
 
 [06-coding-convention-design.md](./project-documentations/06-coding-convention-design.md) - naming, async/await, assertions, locator strategy, and more.
+
+## AI Agent Guidance
+
+- [AGENTS.md](./AGENTS.md) - rules, commands, architecture, gotchas, and guardrails for AI coding agents.
+- `.github/skills/` - reusable agent skills (`create-testscript`, `test-report`, `project-guide`).
