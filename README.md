@@ -20,6 +20,9 @@ The analysis and design decisions made before implementation are documented in `
 ```
 playwright-codebase/
 ├── project-documentations/   # Design documentation (see the table above)
+├── qa-agent/                 # QA agent knowledge base (module notes + test case inventory)
+│   ├── AGENTS.md             # QA agent entry point, workflow, and module index
+│   └── docs/                 # Module docs: AGENTS.md + module-<module>/{AGENTS.md,test-cases.md}
 ├── tests/                    # End-to-end test specs
 ├── report/                   # HTML report generated after tests run
 ├── api/                      # REST API helpers for seeding and cleaning up data
@@ -90,4 +93,5 @@ The pipeline runs automatically through GitHub Actions and is configured in [`.g
 ## AI Agent Guidance
 
 - [AGENTS.md](./AGENTS.md) - rules, commands, architecture, gotchas, and guardrails for AI coding agents.
+- [qa-agent/AGENTS.md](./qa-agent/AGENTS.md) - QA agent entry point: workflow, module index, and links to per-module notes and test cases in `qa-agent/docs/`.
 - `.github/skills/` - reusable agent skills (`create-testscript`, `test-report`, `project-guide`).

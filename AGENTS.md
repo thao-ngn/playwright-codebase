@@ -46,6 +46,9 @@ utils/                         data-generator, api-helper re-exports, wait-helpe
 environment/config.ts          Env loading + requiredEnv()
 test-data/                     Static test data
 project-documentations/        Feature analysis, POM/fixture/utils/convention design
+qa-agent/AGENTS.md             QA agent entry point (workflow, module index)
+qa-agent/docs/AGENTS.md        Rules/templates for module docs
+qa-agent/docs/module-<name>/   Per-module QA notes (AGENTS.md) + test-cases.md
 .github/skills/                Repo-scoped agent skills (SKILL.md per skill)
 .github/workflows/             GitHub Actions CI
 ```
@@ -101,7 +104,7 @@ project-documentations/        Feature analysis, POM/fixture/utils/convention de
 
 - Do not commit `.env`, `node_modules/`, `report/`, `playwright-report/`, or `test-results/`.
 - Do not put DOM selectors or raw Playwright actions in test files; add or extend a Page Object instead.
-- Do not change a feature's tests without keeping the matching doc in `project-documentations/` accurate (and the folder map in `02-folder-design.md` when structure changes).
+- Do not change a feature's tests without keeping the matching docs accurate: the module `AGENTS.md` and `test-cases.md` in `qa-agent/docs/module-<module>/`, the matching doc in `project-documentations/`, and the folder maps (`02-folder-design.md`, `README.md`) when structure changes.
 - Do not add dependencies without need; the stack is intentionally minimal (Playwright + Node types).
 - Do not claim a test passed when it could not run (missing `.env`, credentials, network, or browsers) — report the real error and what stayed unverified.
 - Git: branch `feature/<name>` or `fix/<description>`; commits `<type>: <short description>` (`feat:`, `fix:`, `docs:`, `test:`, `chore:`).

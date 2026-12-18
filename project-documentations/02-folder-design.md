@@ -35,6 +35,28 @@ playwright-codebase/
 │   ├── 04-utils-design.md
 │   ├── 05-fixture-design.md
 │   └── 06-coding-convention-design.md
+├── qa-agent/
+│   ├── AGENTS.md                     # QA agent entry point, workflow, module index
+│   └── docs/
+│       ├── AGENTS.md                 # Module doc rules, templates, module index
+│       ├── module-auth/
+│       │   ├── AGENTS.md
+│       │   └── test-cases.md
+│       ├── module-dashboard/
+│       │   ├── AGENTS.md
+│       │   └── test-cases.md
+│       ├── module-media/
+│       │   ├── AGENTS.md
+│       │   └── test-cases.md
+│       ├── module-posts/
+│       │   ├── AGENTS.md
+│       │   └── test-cases.md
+│       ├── module-settings/
+│       │   ├── AGENTS.md
+│       │   └── test-cases.md
+│       └── module-users/
+│           ├── AGENTS.md
+│           └── test-cases.md
 ├── test-data/
 │   └── data.txt
 ├── tests/
@@ -78,6 +100,7 @@ playwright-codebase/
 - `utils/`: Shared test data generation and wait/API helpers.
 - `test-data/`: Static data used by tests.
 - `project-documentations/`: Feature analysis, design, and coding conventions.
+- `qa-agent/`: QA agent knowledge base. `AGENTS.md` is the QA agent entry point and module index; `docs/AGENTS.md` defines how module docs are written; `docs/module-<module>/` holds the agent notes (`AGENTS.md`) and the test case inventory (`test-cases.md`) for each test module in `tests/e2e/<module>/`.
 - `.github/`: Repository-specific skills and CI workflow configuration.
 
 Playwright output such as `report/`, `playwright-report/`, and `test-results/`, along with installed dependencies in `node_modules/`, is generated locally and is not part of the source tree. The `.env` file contains local configuration and must not be committed.
